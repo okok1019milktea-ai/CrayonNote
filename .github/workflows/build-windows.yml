@@ -1,0 +1,58 @@
+name: Build CrayonNote EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Build CrayonNote
+        shell: pwsh
+        run: |
+          python -m PyInstaller `
+            --noconfirm `
+            --clean `
+            --onefile `
+            --windowed `
+            --name CrayonNote `
+            --icon assets/crayonnote.ico `
+            --add-data "assets;assets" `
+            --collect-all PyQt6 `
+            --hidden-import PyQt6.QtMultimedia `
+            --hidden-import PyQt6.QtPrintSupport `
+            --hidden-import PyQt6.QtNetwork `
+            main.py
+
+      - name: Check EXE
+        run: |
+          if (!(Test-Path "dist/CrayonNote.exe")) {
+            throw "EXE was not created!"
+          }
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: CrayonNote-Windows-x64
+          path: dist/CrayonNote.exe
+          if-no-files-found: error
+          retention-days: 30
