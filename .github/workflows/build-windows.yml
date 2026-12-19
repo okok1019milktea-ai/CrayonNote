@@ -1,32 +1,62 @@
-name: Build CrayonNote EXE
+name: Build CrayonNote for Windows
 
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  build-windows:
+    name: Build single-file Windows EXE (x64)
     runs-on: windows-latest
+    timeout-minutes: 35
+
     steps:
-      - name: Download source
+      - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Install Python
+      - name: Restore assets from the single ZIP upload
+        shell: pwsh
+        run: |
+          $assetZip = "CrayonNote_assets_for_GitHub.zip"
+          if (-not (Test-Path -LiteralPath $assetZip)) {
+            throw "Missing $assetZip in the repository root. Upload this ZIP file next to main.py."
+          }
+          Expand-Archive -LiteralPath $assetZip -DestinationPath "." -Force
+          if (-not (Test-Path -LiteralPath "assets/crayonnote.ico")) {
+            throw "assets/crayonnote.ico was not found after extracting the asset archive. Check that the ZIP contains the top-level assets/ folder."
+          }
+          if (-not (Test-Path -LiteralPath "assets/keyboard_sounds")) {
+            throw "assets/keyboard_sounds is missing."
+          }
+          if (-not (Test-Path -LiteralPath "assets/mouse_sounds")) {
+            throw "assets/mouse_sounds is missing."
+          }
+          Write-Host "Assets restored successfully."
+          Get-ChildItem "assets" | Select-Object Name, Mode
+
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          architecture: x64
+          architecture: 'x64'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
 
       - name: Install dependencies
+        shell: pwsh
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      - name: Build CrayonNote
+      - name: Build CrayonNote.exe
         shell: pwsh
         run: |
           python -m PyInstaller `
@@ -34,8 +64,8 @@ jobs:
             --clean `
             --onefile `
             --windowed `
-            --name CrayonNote `
-            --icon assets/crayonnote.ico `
+            --name "CrayonNote" `
+            --icon "assets/crayonnote.ico" `
             --add-data "assets;assets" `
             --collect-all PyQt6 `
             --hidden-import PyQt6.QtMultimedia `
@@ -43,16 +73,19 @@ jobs:
             --hidden-import PyQt6.QtNetwork `
             main.py
 
-      - name: Check EXE
+      - name: Verify executable exists
+        shell: pwsh
         run: |
-          if (!(Test-Path "dist/CrayonNote.exe")) {
-            throw "EXE was not created!"
+          if (-not (Test-Path -LiteralPath "dist/CrayonNote.exe")) {
+            throw "Build did not produce dist/CrayonNote.exe"
           }
+          Get-Item "dist/CrayonNote.exe" | Format-List Name, Length, LastWriteTime
 
-      - name: Upload EXE
+      - name: Upload EXE artifact
         uses: actions/upload-artifact@v4
         with:
           name: CrayonNote-Windows-x64
           path: dist/CrayonNote.exe
           if-no-files-found: error
+          compression-level: 0
           retention-days: 30
