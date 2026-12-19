@@ -1,0 +1,12 @@
+CrayonNote Studio 0.3.5
+========================
+
+- Added a Windows System Tray icon using the CrayonNote app icon.
+- Closing the main window (X / Alt+F4) now hides the window to the tray instead of terminating the process.
+- Global keyboard sound hook and repeat timer remain running while hidden.
+- Tray left-click/double-click restores the main window.
+- Tray context menu includes Open, Sound to My Keyboard ON/OFF, Settings, and Exit Completely.
+- File > Thoát hoàn toàn (Ctrl+Q) now performs a real application exit with unsaved-document confirmation.
+- Explicit exit saves session state, stops timers and keyboard hook, and removes the tray icon.
+- Application no longer quits automatically when the last window is hidden.
+- Fallback: if no system tray is available, closing the window minimizes it to the taskbar.

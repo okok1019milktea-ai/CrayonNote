@@ -1,0 +1,8 @@
+CrayonNote Studio v0.3.8
+
+- Mouse Click Sound: global mouse hook for left/right/middle, XButtons and wheel.
+- Imported 5 user mouse packs and prepared event-specific WAV clips from their config timing maps.
+- Added toolbar toggle, Settings mouse sound section, tray toggle, and per-button filters.
+- Added single-instance local IPC: clicking the EXE while the tray process is alive restores its main window.
+- Auto-start continues to use --background; startup launches only to tray, not to the editor UI.
+- Build packages assets/mouse_sounds and PyQt6.QtNetwork.

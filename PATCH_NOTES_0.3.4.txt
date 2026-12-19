@@ -1,0 +1,8 @@
+CrayonNote Studio 0.3.4
+
+- Sound to My Keyboard toggle is available in the top bar, sidebar, Tools menu, and Settings.
+- Windows global physical-key audio via WH_KEYBOARD_LL.
+- Supports modifier, navigation, function, number-row, numpad, punctuation, browser/media, and fallback key sounds.
+- Held-key sound repetition is capped by the selected repeat interval.
+- Sound-pack selector uses Creamy ASMR, Chocolate, and Silver.
+- Keyboard audio uses local key-code-to-sound mapping only; no typed text or key history is recorded.

@@ -1,0 +1,11 @@
+CrayonNote Studio 0.3.7 — Auto Start with Windows
+
+- Added Windows 10/11 startup registration under HKCU\Software\Microsoft\Windows\CurrentVersion\Run.
+- build.bat registers dist\CrayonNote.exe after successful packaging, using --background.
+- The application Settings dialog can enable/disable auto-start. Disabling removes the Run registry value.
+- The setting defaults to enabled on Windows for this requested behavior.
+- At application launch, the startup path is refreshed to the current executable location.
+- Windows sign-in starts the app directly hidden in the system tray; keyboard sound playback still follows the saved Sound to My Keyboard switch.
+- No Administrator permission is required.
+
+Note: run build.bat on the Windows PC where the application will be used. If the EXE is moved after building, launch it once manually to refresh the Windows startup path.

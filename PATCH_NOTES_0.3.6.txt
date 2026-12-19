@@ -1,0 +1,9 @@
+CrayonNote Studio 0.3.6 – Settings Persistence & Hold-Key Sound Control
+
+- Holding a physical key now plays only the initial key-down sound by default.
+- Added Settings checkbox: "Lặp âm khi giữ phím". Enable it to restore controlled repeat audio.
+- Existing repeat speed and gradual ramp preferences remain available when repeat is enabled.
+- All preferences continue to persist to %LOCALAPPDATA%\CrayonNote\settings.json.
+- Window size and position are saved and restored across restarts, including when session content autosave is disabled.
+- Sound pack, keyboard sound ON/OFF, hover/click audio, volume, theme, editor font/size, repeat mode, and repeat rate are saved.
+- Version updated to 0.3.6. No change to CrayonNote's sketch UI, logo, editor, timeline, or supplied keyboard sound samples.
